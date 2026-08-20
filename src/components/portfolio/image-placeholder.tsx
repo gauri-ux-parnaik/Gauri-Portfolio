@@ -42,11 +42,21 @@ export function ImagePlaceholder({
       role="img"
       aria-label={alt}
     >
-      {/* If a real asset exists, render it; otherwise show the empty state */}
+      {/* Placeholder stays behind the image and is revealed only on failure. */}
+      <div
+        className={cn(
+          "pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 text-ink-soft/70",
+          radius,
+        )}
+        aria-hidden="true"
+      >
+        <ImageOff className="h-6 w-6 opacity-60" strokeWidth={1.5} />
+        {label ? <span className="px-3 text-center text-[11px] font-medium uppercase tracking-[0.14em]">{label}</span> : null}
+      </div>
       <img
         src={src}
         alt={alt}
-        className="h-full w-full object-cover"
+        className="absolute inset-0 z-10 h-full w-full object-cover"
         onError={(e) => {
           // hide broken img -> placeholder underneath shows through
           (e.currentTarget as HTMLImageElement).style.display = "none";
@@ -57,21 +67,6 @@ export function ImagePlaceholder({
         style={{ display: src ? "block" : "none" }}
       />
 
-      {/* Placeholder empty state (always present, covered when img loads) */}
-      <div
-        className={cn(
-          "pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 text-ink-soft/70",
-          radius,
-        )}
-        aria-hidden="true"
-      >
-        <ImageOff className="h-6 w-6 opacity-60" strokeWidth={1.5} />
-        {label ? (
-          <span className="px-3 text-center text-[11px] font-medium uppercase tracking-[0.14em]">
-            {label}
-          </span>
-        ) : null}
-      </div>
     </div>
   );
 }

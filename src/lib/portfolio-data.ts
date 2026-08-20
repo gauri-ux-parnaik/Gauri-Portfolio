@@ -55,6 +55,7 @@ export type Project = {
   tags: string[];
   image: string; // path under /public
   href: string;
+  overview?: string;
   featured?: boolean;
 };
 
@@ -70,8 +71,9 @@ export const projects: Project[] = [
       "Lovable AI Collaboration",
       "Mixed Method Research",
     ],
-    image: "https://static.wixstatic.com/media/145e99_e81a536ca8334579a36969dae2d78d13~mv2.jpg/v1/crop/x_48,y_0,w_527,h_345/fill/w_630,h_414,al_c,q_90/Method-Hackathon.jpg",
-    href: "https://gauriparnaik8.wixsite.com/my-site/methodhackathon",
+    image: "/images/work/featured.jpg",
+    href: "#project-ecommerce-confidence",
+    overview: "During the Method Product Hackathon, we treated apparel sizing as a confidence problem, not just a logistics problem. We researched why shoppers order multiple sizes and designed Atelier, an AI-powered fit advisor that helps people choose one size with confidence. The project won first place.",
     featured: true,
   },
   {
@@ -86,8 +88,8 @@ export const projects: Project[] = [
       "Mixed Method Research",
       "Usability Testing",
     ],
-    image: "https://static.wixstatic.com/media/145e99_0703c168a45d45c4855f2cd75a12f269~mv2.png/v1/crop/x_25,y_0,w_405,h_275/fill/w_610,h_404,al_c,q_90/ecommerce.png",
-    href: "https://gauriparnaik8.wixsite.com/my-site/ecommerceetram",
+    image: "/images/work/p1.jpg",
+    href: "#project-ecommerce-redesign",
   },
   {
     id: "cms-usability",
@@ -100,8 +102,8 @@ export const projects: Project[] = [
       "AI-assisted analysis",
       "Information Architecture",
     ],
-    image: "https://static.wixstatic.com/media/145e99_d993ef2a5f1541caa7fad8a785817660~mv2.png/v1/fill/w_610,h_446,al_c,q_90/gitbook.png",
-    href: "https://gauriparnaik8.wixsite.com/my-site/gitbookuxr",
+    image: "/images/work/p2.jpg",
+    href: "#project-cms-usability",
   },
   {
     id: "beyond-swipes",
@@ -116,8 +118,8 @@ export const projects: Project[] = [
       "Rapid ideation & Prototyping",
       "Systems Thinking",
     ],
-    image: "https://static.wixstatic.com/media/145e99_7f82ce4491a349f0be594b7941e2393a~mv2.jpg/v1/fill/w_610,h_446,al_c,q_90/wedating.jpg",
-    href: "https://gauriparnaik8.wixsite.com/my-site/nddatingapp",
+    image: "/images/work/p3.jpg",
+    href: "#project-beyond-swipes",
   },
   {
     id: "icdc-visual-identity",
@@ -132,8 +134,8 @@ export const projects: Project[] = [
       "Design Systems",
       "Visual Design",
     ],
-    image: "https://static.wixstatic.com/media/145e99_71b8bd94910a4b7597f9c928dc0a5456~mv2.jpg/v1/fill/w_610,h_418,al_c,q_90/icdc.jpg",
-    href: "https://gauriparnaik8.wixsite.com/my-site/icdc-visual-assets",
+    image: "/images/work/p4.jpg",
+    href: "#project-icdc-visual-identity",
   },
   {
     id: "wiaa-theme",
@@ -148,8 +150,8 @@ export const projects: Project[] = [
       "Design Thinking",
       "Interviews",
     ],
-    image: "https://static.wixstatic.com/media/145e99_f048e0d762984fbd945feef5dacfee13~mv2.png/v1/fill/w_610,h_438,al_c,q_90/wiaa.png",
-    href: "https://gauriparnaik8.wixsite.com/my-site/designing-for-meaning",
+    image: "/images/work/p5.jpg",
+    href: "#project-wiaa-theme",
   },
   {
     id: "icdc-cybersecurity",
@@ -163,8 +165,8 @@ export const projects: Project[] = [
       "Information Architecture",
       "Design Thinking",
     ],
-    image: "https://static.wixstatic.com/media/145e99_451b2bb096ff46f18ae56dddb2fc3c05~mv2.png/v1/fill/w_610,h_438,al_c,q_90/cybersecurity.png",
-    href: "https://gauriparnaik8.wixsite.com/my-site/cybersecurity",
+    image: "/images/work/p6.jpg",
+    href: "#project-icdc-cybersecurity",
   },
   {
     id: "caregiver-cardsort",
@@ -178,8 +180,8 @@ export const projects: Project[] = [
       "Miro",
       "Information Architecture",
     ],
-    image: "https://static.wixstatic.com/media/145e99_f7985e10284d40f9a770f7c115387ad3~mv2.png/v1/fill/w_610,h_438,al_c,q_90/cardsort.png",
-    href: "https://gauriparnaik8.wixsite.com/my-site/caregiver-app-cardsort",
+    image: "/images/work/p7.jpg",
+    href: "#project-caregiver-cardsort",
   },
   {
     id: "legacy-concept",
@@ -193,8 +195,8 @@ export const projects: Project[] = [
       "Thematic Analysis",
       "Interviews",
     ],
-    image: "https://static.wixstatic.com/media/145e99_bb5a7dda010a408fb457b82c9b303e16~mv2.png/v1/fill/w_610,h_420,al_c,q_90/legacy.png",
-    href: "https://www.claremontuxrlab.com/post/are-millennials-gen-z-ready-to-prioritize-their-legacy",
+    image: "/images/work/p8.jpg",
+    href: "#project-legacy-concept",
   },
 ];
 

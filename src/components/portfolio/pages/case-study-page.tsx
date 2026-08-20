@@ -86,4 +86,50 @@ const c:Record<string,C>={
 {title:"Impact",paragraphs:["Traditional wills were rarely urgent, but the challenge may be helping younger people recognize that ownership, responsibility, and remembrance already matter to them. Better framing and emotional accessibility may increase engagement."]},{title:"Confidentiality",paragraphs:["Certain details were generalized, altered, or omitted to protect the partner."]},{title:"Published Summary",links:[{label:"Read the original GITLab article",href:"https://www.claremontuxrlab.com/post/are-millennials-gen-z-ready-to-prioritize-their-legacy"}]}]}
 };
 
-export function CaseStudyPage({project,onBack}:{project:Project;onBack:()=>void}){const s=c[project.id],visuals=visualsFor(project.id),isAfh=project.id==="ai-for-humanity-lab";return <article className="wix-case-study"><div className="wix-case-hero"><button className="wix-case-back" onClick={onBack}>← My Work</button><p className="wix-case-category">{project.category}</p><h1>{s.title}</h1>{s.deck&&<p className="wix-case-deck">{s.deck}</p>}<img src={project.image} alt={project.title}/></div><div className="wix-case-meta"><div><span>Role</span><strong>{s.role}</strong></div><div><span>Context</span><strong>{project.client}</strong></div><div><span>Focus</span><strong>{s.focus}</strong></div></div><div className="wix-case-content">{!isAfh&&<><section><h2>Context</h2><p>{s.context}</p></section><section><h2>Overview</h2>{s.overview.map(p=><p key={p}>{p}</p>)}</section><section><h2>Tools</h2><div className="wix-case-tags">{s.tools.map(x=><span key={x}>{x}</span>)}</div></section><section><h2>Approach</h2><div className="wix-case-tags">{s.approach.map(x=><span key={x}>{x}</span>)}</div></section>{visuals.length>0&&<section className="wix-case-visuals"><h2>Project Visuals</h2><div>{visuals.map((src,i)=><figure key={src}><img src={src} alt={`${s.title} project visual ${i+1}`}/></figure>)}</div></section></>}{s.sections.map(x=><section key={x.title} className={x.type?`afh-${x.type}`:undefined}><h2>{x.title}</h2>{x.paragraphs?.map(p=><p key={p}>{p}</p>)}{x.type==="process-diagram"&&x.bullets?<div className="afh-process-flow">{x.bullets.map((b,i)=><div key={b}><span>{String(i+1).padStart(2,"0")}</span><strong>{b}</strong></div>)}</div>:x.bullets&&<ul>{x.bullets.map(b=><li key={b}>{b}</li>)}</ul>}{x.type==="showcase"&&<><div className="afh-video-grid"><figure><video controls playsInline preload="metadata" poster="/images/work/afh.jpg"><source src="/videos/afh-before.mp4" type="video/mp4"/></video><figcaption>Before: original website</figcaption></figure><figure><video controls playsInline preload="metadata" poster="/images/work/afh.jpg"><source src="/videos/afh-after.mp4" type="video/mp4"/></video><figcaption>After: redesigned high-fidelity experience</figcaption></figure></div><div className="afh-prototype"><div><h3>Live Figma prototype</h3><p>Explore the approved high-fidelity direction directly in the case study.</p><a href="https://glossy-skirr-51183855.figma.site/" target="_blank" rel="noreferrer">Open prototype in a new tab ↗</a></div><iframe src="https://glossy-skirr-51183855.figma.site/" title="AI for Humanity Lab live Figma prototype" loading="lazy" allowFullScreen/></div></>}{x.type==="process-depth"&&visuals.length>0&&<div className="wix-case-visuals afh-process-visuals"><div>{visuals.map((src,i)=><figure key={src}><img src={src} alt={`${s.title} process visual ${i+1}`}/></figure>)}</div></div>}{x.quote&&<blockquote>{x.quote}</blockquote>}{x.links&&<div className="wix-case-links">{x.links.map(l=><a key={l.href} href={l.href} target="_blank" rel="noreferrer">{l.label} ↗</a>)}</div>}</section>)}<button className="wix-case-bottom-back" onClick={onBack}>Back to all work</button></div></article>}
+export function CaseStudyPage({project,onBack}:{project:Project;onBack:()=>void}) {
+  const s=c[project.id],visuals=visualsFor(project.id),isAfh=project.id==="ai-for-humanity-lab";
+  return <article className="wix-case-study">
+    <div className="wix-case-hero">
+      <button className="wix-case-back" onClick={onBack}>← My Work</button>
+      <p className="wix-case-category">{project.category}</p>
+      <h1>{s.title}</h1>
+      {s.deck&&<p className="wix-case-deck">{s.deck}</p>}
+      <img src={project.image} alt={project.title}/>
+    </div>
+    <div className="wix-case-meta">
+      <div><span>Role</span><strong>{s.role}</strong></div>
+      <div><span>Context</span><strong>{project.client}</strong></div>
+      <div><span>Focus</span><strong>{s.focus}</strong></div>
+    </div>
+    <div className="wix-case-content">
+      {!isAfh&&<>
+        <section><h2>Context</h2><p>{s.context}</p></section>
+        <section><h2>Overview</h2>{s.overview.map(p=><p key={p}>{p}</p>)}</section>
+        <section><h2>Tools</h2><div className="wix-case-tags">{s.tools.map(x=><span key={x}>{x}</span>)}</div></section>
+        <section><h2>Approach</h2><div className="wix-case-tags">{s.approach.map(x=><span key={x}>{x}</span>)}</div></section>
+        {visuals.length>0&&<section className="wix-case-visuals"><h2>Project Visuals</h2><div>{visuals.map((src,i)=><figure key={src}><img src={src} alt={`${s.title} project visual ${i+1}`}/></figure>)}</div></section>}
+      </>}
+      {s.sections.map(x=><section key={x.title} className={x.type?`afh-${x.type}`:undefined}>
+        <h2>{x.title}</h2>
+        {x.paragraphs?.map(p=><p key={p}>{p}</p>)}
+        {x.type==="process-diagram"&&x.bullets
+          ?<div className="afh-process-flow">{x.bullets.map((b,i)=><div key={b}><span>{String(i+1).padStart(2,"0")}</span><strong>{b}</strong></div>)}</div>
+          :x.bullets&&<ul>{x.bullets.map(b=><li key={b}>{b}</li>)}</ul>}
+        {x.type==="showcase"&&<>
+          <div className="afh-video-grid">
+            <figure><video controls playsInline preload="metadata" poster="/images/work/afh.jpg"><source src="/videos/afh-before.mp4" type="video/mp4"/></video><figcaption>Before: original website</figcaption></figure>
+            <figure><video controls playsInline preload="metadata" poster="/images/work/afh.jpg"><source src="/videos/afh-after.mp4" type="video/mp4"/></video><figcaption>After: redesigned high-fidelity experience</figcaption></figure>
+          </div>
+          <div className="afh-prototype">
+            <div><h3>Live Figma prototype</h3><p>Explore the approved high-fidelity direction directly in the case study.</p><a href="https://glossy-skirr-51183855.figma.site/" target="_blank" rel="noreferrer">Open prototype in a new tab ↗</a></div>
+            <iframe src="https://glossy-skirr-51183855.figma.site/" title="AI for Humanity Lab live Figma prototype" loading="lazy" allowFullScreen/>
+          </div>
+        </>}
+        {x.type==="process-depth"&&visuals.length>0&&<div className="wix-case-visuals afh-process-visuals"><div>{visuals.map((src,i)=><figure key={src}><img src={src} alt={`${s.title} process visual ${i+1}`}/></figure>)}</div></div>}
+        {x.quote&&<blockquote>{x.quote}</blockquote>}
+        {x.links&&<div className="wix-case-links">{x.links.map(l=><a key={l.href} href={l.href} target="_blank" rel="noreferrer">{l.label} ↗</a>)}</div>}
+      </section>)}
+      <button className="wix-case-bottom-back" onClick={onBack}>Back to all work</button>
+    </div>
+  </article>
+}

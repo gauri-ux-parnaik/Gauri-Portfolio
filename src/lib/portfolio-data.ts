@@ -61,6 +61,23 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: "ai-for-humanity-lab",
+    category: "UX & Web Design",
+    title: "AI for Humanity Lab Website Redesign",
+    client: "Center for Information Systems & Technology, CGU",
+    tags: [
+      "Information Architecture",
+      "UX Writing",
+      "Visual Design",
+      "Developer Collaboration",
+      "WordPress",
+    ],
+    image: "/images/work/afh.jpg",
+    href: "#project-ai-for-humanity-lab",
+    overview: "Redesigning a research lab website so its work feels credible, navigable, and human.",
+    featured: true,
+  },
+  {
     id: "ecommerce-confidence",
     category: "UX Research & Vibe Code",
     title: "Designing a Confidence-Driven E-commerce Experience",
@@ -74,7 +91,7 @@ export const projects: Project[] = [
     image: "/images/work/featured.jpg",
     href: "#project-ecommerce-confidence",
     overview: "During the Method Product Hackathon, we treated apparel sizing as a confidence problem, not just a logistics problem. We researched why shoppers order multiple sizes and designed Atelier, an AI-powered fit advisor that helps people choose one size with confidence. The project won first place.",
-    featured: true,
+    featured: false,
   },
   {
     id: "ecommerce-redesign",

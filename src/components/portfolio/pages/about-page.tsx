@@ -34,7 +34,7 @@ export function AboutPage({
           className="mx-auto w-full max-w-xs"
         >
           <ImagePlaceholder
-            src="/images/about.jpg"
+            src="https://static.wixstatic.com/media/145e99_c378791147f4497d869e506a022a4af5~mv2.jpg/v1/fill/w_415,h_528,al_c,q_90/wiad_2025_136.jpg"
             alt="Portrait of Gauri"
             shape="square"
             label="About photo"
